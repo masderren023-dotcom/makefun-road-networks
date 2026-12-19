@@ -25,19 +25,20 @@ def main():
                 adj[u].append((v, w))
             dist = [-1] * n
             heap = []
+            push, pop = heappush, heappop
             for h in hubs:
                 if dist[h] != 0:
                     dist[h] = 0
-                    heappush(heap, (0, h))
+                    push(heap, (0, h))
             while heap:
-                d, u = heappop(heap)
+                d, u = pop(heap)
                 if d != dist[u]:
                     continue
                 for v, w in adj[u]:
                     nd = d + w
                     if dist[v] < 0 or nd < dist[v]:
                         dist[v] = nd
-                        heappush(heap, (nd, v))
+                        push(heap, (nd, v))
             reached = [d for d in dist if d >= 0]
             answers.append(f'{len(reached)} {sum(reached)}')
     with open(os.path.join(out_dir, name[:-3] + '.out'), 'w') as fh:
